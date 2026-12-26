@@ -66,7 +66,7 @@ bun run preview
 | Rebuild brand assets           | `bun run assets`    |
 | Build and deploy to Cloudflare | `bun run deploy`    |
 
-`bun run assets` needs the original logo file at `imgs/logo.jpeg`. The generated files already live in `public/`, so a normal install and build do not need that source image.
+`bun run assets` needs the original logo file at `imgs/logo.jpeg`. The other source photos also live in `imgs/`. The generated files already live in `public/`, so a normal install and build do not need those source images.
 
 ## Project layout
 
@@ -75,6 +75,7 @@ src/            Application code
 src/routes/     Page routes
 src/components/ UI sections
 src/data/       Site content
+imgs/           Source photos for brand assets and site images
 public/         Static files, icons, and photos
 scripts/        Brand asset generation
 ```

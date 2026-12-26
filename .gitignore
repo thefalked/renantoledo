@@ -21,10 +21,7 @@ logs
 # Cloudflare CLI
 .cloudflare/
 
-# generated source copy of the logo photo
-imgs
-
-# Local source photos that are not part of the published site
+# Accidental image drops in the repo root. Source photos live in imgs/.
 /*.jpeg
 /*.jpg
 /*.png
