@@ -24,6 +24,9 @@ export function useSiteHeader() {
       return;
     }
     event.preventDefault();
+    if (window.location.hash) {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
     scrollToTop({ lenis });
   };
 

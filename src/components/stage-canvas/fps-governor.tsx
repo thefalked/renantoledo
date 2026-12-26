@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { useThree, useFrame } from "@react-three/fiber";
 
 type FpsGovernorProps = {
+  active: boolean;
   dprMax: number;
 };
 
@@ -9,7 +10,7 @@ type FpsGovernorProps = {
  * Soft DPR governor. Avoids thrashing on the first seconds of scroll.
  * Pauses rendering when the tab is hidden.
  */
-export function FpsGovernor({ dprMax }: FpsGovernorProps) {
+export function FpsGovernor({ active, dprMax }: FpsGovernorProps) {
   const setDpr = useThree((state) => state.setDpr);
   const set = useThree((state) => state.set);
   const regress = useThree((state) => state.performance.regress);
@@ -22,12 +23,13 @@ export function FpsGovernor({ dprMax }: FpsGovernorProps) {
   useEffect(() => {
     // Start conservative, then climb to the tier cap after warmup.
     setDpr(Math.min(1.25, dprMax));
-    const onVisibility = () => {
-      set({ frameloop: document.hidden ? "never" : "always" });
+    const syncLoop = () => {
+      set({ frameloop: active && !document.hidden ? "always" : "never" });
     };
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => document.removeEventListener("visibilitychange", onVisibility);
-  }, [dprMax, set, setDpr]);
+    syncLoop();
+    document.addEventListener("visibilitychange", syncLoop);
+    return () => document.removeEventListener("visibilitychange", syncLoop);
+  }, [active, dprMax, set, setDpr]);
 
   useFrame((_, delta) => {
     if (document.hidden) {

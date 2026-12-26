@@ -1,4 +1,4 @@
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
@@ -138,7 +138,22 @@ export function StageScene({ quality }: StageSceneProps) {
   const smoothProgress = useRef(0);
   const scrollRef = useRef(0);
   const pointer = useRef({ x: 0, y: 0 });
+  const pointerTarget = useRef({ x: 0, y: 0 });
   const frameStride = quality.tier === "low" ? 2 : 1;
+
+  useEffect(() => {
+    if (!quality.pointerParallax) {
+      return;
+    }
+
+    const onMove = (event: PointerEvent) => {
+      pointerTarget.current.x = (event.clientX / window.innerWidth) * 2 - 1;
+      pointerTarget.current.y = -(event.clientY / window.innerHeight) * 2 + 1;
+    };
+
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
+  }, [quality.pointerParallax]);
 
   const scratch = useMemo(
     () => ({
@@ -152,7 +167,7 @@ export function StageScene({ quality }: StageSceneProps) {
   const ribbons = useMemo(() => RIBBONS.slice(0, quality.ribbonCount), [quality.ribbonCount]);
   const orbs = useMemo(() => ORBS.slice(0, quality.glowOrbs), [quality.glowOrbs]);
 
-  useFrame((state, delta) => {
+  useFrame((_, delta) => {
     const damp = 1 - Math.exp(-1.8 * delta);
     smoothProgress.current += (getScrollProgress() - smoothProgress.current) * damp;
     scrollRef.current = smoothProgress.current;
@@ -161,8 +176,8 @@ export function StageScene({ quality }: StageSceneProps) {
 
     if (quality.pointerParallax) {
       const pointerDamp = 1 - Math.exp(-1.4 * delta);
-      pointer.current.x += (state.pointer.x - pointer.current.x) * pointerDamp;
-      pointer.current.y += (state.pointer.y - pointer.current.y) * pointerDamp;
+      pointer.current.x += (pointerTarget.current.x - pointer.current.x) * pointerDamp;
+      pointer.current.y += (pointerTarget.current.y - pointer.current.y) * pointerDamp;
       scratch.position.x += pointer.current.x * 0.25;
       scratch.position.y += pointer.current.y * 0.12;
     }

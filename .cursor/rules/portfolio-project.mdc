@@ -17,11 +17,11 @@ alwaysApply: false
 ## Commands
 
 | Task | Command |
-|------|---------|
+| ------ | --------- |
 | Dev server | `bun run dev` |
 | Build | `bun run build` |
 | Validate | `bun run validate` |
 
 ## CI/CD
 
-GitHub Actions (`.github/workflows/deploy.yml`) → GitHub Pages SPA.
+GitHub Actions (`.github/workflows/validate.yml`) validates and builds the site. Production hosting is Cloudflare Workers Static Assets via `cloudflare.config.ts`.

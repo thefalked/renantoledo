@@ -10,7 +10,6 @@ const heroSection = tv({
     image: [
       "absolute inset-0 h-full w-full object-cover object-[center_4%]",
       "lg:inset-y-0 lg:left-auto lg:right-0 lg:w-[54%] lg:object-[center_10%]",
-      "lg:[mask-image:linear-gradient(to_right,transparent,black_28%)]",
     ],
     wash: [
       "absolute inset-0",
@@ -42,10 +41,10 @@ const heroSection = tv({
     ],
     copy: "flex max-w-3xl flex-col",
     roles: "mb-5 flex flex-wrap items-center gap-x-4 gap-y-2",
-    role: ["font-display text-body-lg tracking-[0.18em] text-accent stage-glow"],
+    role: ["font-display text-body-lg tracking-[0.18em] text-accent"],
     title: [
       "font-display font-bold leading-[0.9] text-text-bright",
-      "text-[clamp(3.2rem,12vw,7.5rem)] stage-glow-strong",
+      "text-[clamp(3.2rem,12vw,7.5rem)]",
     ],
     brand: "mt-3 font-display text-display-md text-accent-secondary",
     tagline: "mt-6 max-w-xl text-body-lg text-text",
@@ -58,8 +57,8 @@ const heroSection = tv({
     ],
     ctaSecondary: [
       "inline-flex items-center justify-center rounded-stage-sm border border-border/70 px-8 py-3.5",
-      "font-body text-body-sm font-medium tracking-wide text-text-bright",
-      "backdrop-blur-sm transition-colors hover:border-accent hover:text-accent",
+      "bg-surface/70 font-body text-body-sm font-medium tracking-wide text-text-bright",
+      "transition-colors hover:border-accent hover:text-accent",
     ],
     hint: ["mt-14 flex items-center gap-3 font-body text-body-sm tracking-widest text-text-muted"],
     hintLine: "h-px w-14 bg-linear-to-r from-accent to-accent-secondary",
@@ -96,24 +95,18 @@ export function HeroSectionView({
         <div className={styles.topScrim()} />
       </div>
       <div className={styles.content()}>
-        <div data-hero-fade className={styles.copy()}>
+        <div className={styles.copy()}>
           <div className={styles.roles()}>
             {roles.map((role) => (
-              <span key={role} data-hero-reveal className={styles.role()}>
+              <span key={role} className={styles.role()}>
                 {role}
               </span>
             ))}
           </div>
-          <h1 data-hero-reveal className={styles.title()}>
-            {name}
-          </h1>
-          <p data-hero-reveal className={styles.brand()}>
-            {brand}
-          </p>
-          <p data-hero-reveal className={styles.tagline()}>
-            {tagline}
-          </p>
-          <div data-hero-reveal className={styles.actions()}>
+          <h1 className={styles.title()}>{name}</h1>
+          <p className={styles.brand()}>{brand}</p>
+          <p className={styles.tagline()}>{tagline}</p>
+          <div className={styles.actions()}>
             <a
               href={contactWhatsAppHref}
               target="_blank"
@@ -126,7 +119,7 @@ export function HeroSectionView({
               {content.ctaSecondaryLabel}
             </a>
           </div>
-          <div data-hero-reveal className={styles.hint()} aria-hidden="true">
+          <div className={styles.hint()} aria-hidden="true">
             <span className={styles.hintLine()} />
             {content.scrollHint}
           </div>

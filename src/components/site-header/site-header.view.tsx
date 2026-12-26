@@ -11,7 +11,7 @@ const siteHeader = tv({
       "px-5 py-4 transition-[background-color,backdrop-filter,border-color] duration-300 lg:px-10",
       "border-b border-transparent",
     ],
-    rootScrolled: "border-border/40 bg-surface/70 backdrop-blur-xl",
+    rootScrolled: "border-border/40 bg-surface/92",
     brandLink: "flex items-center gap-3",
     logo: "h-12 w-auto max-w-[160px] object-contain lg:h-14",
     nav: "hidden items-center gap-6 xl:gap-8 lg:flex",
@@ -41,7 +41,11 @@ export function SiteHeaderView({
   const contactHref = navItems.find((item) => item.id === "contato")?.href ?? "#contato";
 
   return (
-    <header className={styles.root({ className: scrolled ? styles.rootScrolled() : "" })}>
+    <header
+      className={styles.root({
+        className: scrolled ? styles.rootScrolled() : "",
+      })}
+    >
       <a href="/" className={styles.brandLink()} onClick={onHomeClick}>
         <img
           src={site.logoImage}

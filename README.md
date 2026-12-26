@@ -23,7 +23,7 @@ The page is built for desktop and mobile. Motion is handled with smooth scrollin
 
 ## Requirements
 
-- [Bun](https://bun.sh) 1.4.5 or later
+- [Bun](https://bun.sh) 1.5.0 or later
 
 ## Getting started
 
@@ -53,17 +53,18 @@ bun run preview
 
 ## Scripts
 
-| Task | Command |
-| --- | --- |
-| Development server | `bun run dev` |
-| Production build | `bun run build` |
-| Preview build | `bun run preview` |
-| Typecheck | `bun run typecheck` |
-| Lint | `bun run lint` |
-| Format | `bun run fmt` |
-| Tests | `bun run test` |
-| Lint, format, and tests | `bun run validate` |
-| Rebuild brand assets | `bun run assets` |
+| Task                           | Command             |
+| ------------------------------ | ------------------- |
+| Development server             | `bun run dev`       |
+| Production build               | `bun run build`     |
+| Preview build                  | `bun run preview`   |
+| Typecheck                      | `bun run typecheck` |
+| Lint                           | `bun run lint`      |
+| Format                         | `bun run fmt`       |
+| Tests                          | `bun run test`      |
+| Lint, format, and tests        | `bun run validate`  |
+| Rebuild brand assets           | `bun run assets`    |
+| Build and deploy to Cloudflare | `bun run deploy`    |
 
 `bun run assets` needs the original logo file at `imgs/logo.jpeg`. The generated files already live in `public/`, so a normal install and build do not need that source image.
 
@@ -80,6 +81,12 @@ scripts/        Brand asset generation
 
 ## Deploy
 
-Pushes to `main` run GitHub Actions. The workflow validates the project, builds it, and publishes the result to GitHub Pages.
+The site is a static Worker on Cloudflare. `cloudflare.config.ts` serves `dist/` and attaches `renantoledoadv.com`.
 
-The custom domain is set in `public/CNAME`.
+Build and deploy from a machine that is logged in with `cf auth login`:
+
+```bash
+bun run deploy
+```
+
+Pushes to `main` also run GitHub Actions. That workflow validates the project and builds it. After the repository is connected to Workers Builds, a push to `main` also updates the live site.

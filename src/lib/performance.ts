@@ -64,7 +64,7 @@ export function detectPerfProfile(): PerfProfile {
       isMobile,
       refreshHint,
       lenis: {
-        duration: 0.72,
+        duration: 0.42,
         wheelMultiplier: 1,
         touchMultiplier: 1.35,
         syncTouch: false,
@@ -81,7 +81,7 @@ export function detectPerfProfile(): PerfProfile {
       isMobile,
       refreshHint,
       lenis: {
-        duration: isMobile ? 0.7 : 0.78,
+        duration: isMobile ? 0.4 : 0.45,
         wheelMultiplier: 1,
         touchMultiplier: 1.25,
         syncTouch: false,
@@ -98,7 +98,7 @@ export function detectPerfProfile(): PerfProfile {
       isMobile,
       refreshHint,
       lenis: {
-        duration: 0.8,
+        duration: 0.45,
         wheelMultiplier: 0.9,
         touchMultiplier: 1.15,
         syncTouch: false,
@@ -114,7 +114,7 @@ export function detectPerfProfile(): PerfProfile {
     isMobile,
     refreshHint,
     lenis: {
-      duration: 0.75,
+      duration: 0.45,
       wheelMultiplier: 1,
       touchMultiplier: 1.4,
       syncTouch: false,
@@ -144,7 +144,7 @@ export function getPerfProfile(): PerfProfile {
       isMobile: false,
       refreshHint: 60,
       lenis: {
-        duration: 0.75,
+        duration: 0.45,
         wheelMultiplier: 1,
         touchMultiplier: 1.4,
         syncTouch: false,

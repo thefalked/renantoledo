@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 
 import { prefersReducedMotion } from "../../lib/lenis";
+import { shouldMountStageCanvas } from "./stage-canvas.logic";
 
 const StageCanvasView = lazy(() => import("./stage-canvas.view"));
 
@@ -13,47 +14,57 @@ function supportsWebgl(): boolean {
   }
 }
 
+function readHeroBottom(): number | null {
+  const hero = document.querySelector("main section");
+  return hero ? hero.getBoundingClientRect().bottom : null;
+}
+
 /**
  * Fixed full-viewport 3D stage behind the page content.
- * Deferred until after first paint so the hero scroll stays smooth.
+ * WebGL stays off while the hero covers the screen, including after a scroll back up.
  */
 export function StageCanvas() {
-  const [enabled, setEnabled] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const [active, setActive] = useState(false);
 
   useEffect(() => {
     if (prefersReducedMotion() || !supportsWebgl()) {
       return;
     }
 
-    let idleId = 0;
-    let timeoutId = 0;
-    const arm = () => setEnabled(true);
+    let rafId = 0;
 
-    // Let the first paint + Lenis settle before mounting WebGL.
-    timeoutId = window.setTimeout(() => {
-      const ric = (
-        window as Window & {
-          requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-        }
-      ).requestIdleCallback;
-      if (typeof ric === "function") {
-        idleId = ric(arm, { timeout: 600 });
-      } else {
-        arm();
+    const sync = () => {
+      const show = shouldMountStageCanvas(readHeroBottom(), window.location.hash.length > 1);
+      setActive((current) => (current === show ? current : show));
+      if (show) {
+        setMounted(true);
       }
-    }, 180);
+    };
+
+    const watchHero = () => {
+      const hero = document.querySelector("main section");
+      if (!hero) {
+        rafId = requestAnimationFrame(watchHero);
+        return;
+      }
+      sync();
+    };
+
+    watchHero();
+    window.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    window.addEventListener("hashchange", sync);
 
     return () => {
-      window.clearTimeout(timeoutId);
-      const cic = (window as Window & { cancelIdleCallback?: (id: number) => void })
-        .cancelIdleCallback;
-      if (idleId && typeof cic === "function") {
-        cic(idleId);
-      }
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", sync);
+      window.removeEventListener("resize", sync);
+      window.removeEventListener("hashchange", sync);
     };
   }, []);
 
-  if (!enabled) {
+  if (!mounted) {
     return <div className="stage-backdrop-static fixed inset-0 -z-10" aria-hidden="true" />;
   }
 
@@ -61,7 +72,7 @@ export function StageCanvas() {
     <Suspense
       fallback={<div className="stage-backdrop-static fixed inset-0 -z-10" aria-hidden="true" />}
     >
-      <StageCanvasView />
+      <StageCanvasView active={active} />
     </Suspense>
   );
 }

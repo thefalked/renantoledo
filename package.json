@@ -22,6 +22,7 @@
     "validate": "vp fmt --check && vp lint --tsconfig ./tsconfig.test.json && vp test run",
     "assets:brand": "bun scripts/generate-brand-assets.ts",
     "assets": "bun run assets:brand",
+    "deploy": "bun run build && cf deploy ./dist",
     "fallow": "fallow",
     "fallow:audit": "fallow audit"
   },
@@ -51,6 +52,7 @@
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "cf": "^1.4.0",
     "fallow": "^3.48.0",
     "jsdom": "^31.0.1",
     "sharp": "^0.35.5",
@@ -58,11 +60,12 @@
     "typescript": "~7.0.2",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
     "vite-plus": "1.8.0",
-    "vitest": "5.1.1"
+    "vitest": "5.1.1",
+    "wrangler": "^4.177.0"
   },
   "overrides": {
     "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
     "vitest": "5.1.1"
   },
-  "packageManager": "bun@1.4.5"
+  "packageManager": "bun@1.5.0"
 }
