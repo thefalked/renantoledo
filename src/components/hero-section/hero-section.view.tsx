@@ -43,7 +43,7 @@ const heroSection = tv({
     roles: "mb-5 flex flex-wrap items-center gap-x-4 gap-y-2",
     role: ["font-display text-body-lg tracking-[0.18em] text-accent"],
     title: [
-      "font-display font-bold leading-[0.9] text-text-bright",
+      "font-name font-bold leading-[0.9] text-text-bright",
       "text-[clamp(3.2rem,12vw,7.5rem)]",
     ],
     brand: "mt-3 font-display text-display-md text-accent-secondary",
@@ -60,7 +60,9 @@ const heroSection = tv({
       "bg-surface/70 font-body text-body-sm font-medium tracking-wide text-text-bright",
       "transition-colors hover:border-accent hover:text-accent",
     ],
-    hint: ["mt-14 flex items-center gap-3 font-body text-body-sm tracking-widest text-text-muted"],
+    hint: [
+      "mt-14 flex items-center gap-3 font-body text-body-sm tracking-widest text-text-muted",
+    ],
     hintLine: "h-px w-14 bg-linear-to-r from-accent to-accent-secondary",
   },
 });
@@ -78,7 +80,11 @@ export function HeroSectionView({
   const styles = heroSection();
 
   return (
-    <section ref={sectionRef} className={styles.root()} aria-label={content.ariaLabel}>
+    <section
+      ref={sectionRef}
+      className={styles.root()}
+      aria-label={content.ariaLabel}
+    >
       <div className={styles.media()} aria-hidden="true">
         <img
           src={content.imageSrc}
@@ -115,7 +121,10 @@ export function HeroSectionView({
             >
               {content.ctaPrimaryLabel}
             </a>
-            <a href={content.ctaSecondaryHref} className={styles.ctaSecondary()}>
+            <a
+              href={content.ctaSecondaryHref}
+              className={styles.ctaSecondary()}
+            >
               {content.ctaSecondaryLabel}
             </a>
           </div>

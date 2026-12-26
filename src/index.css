@@ -4,10 +4,11 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bodoni Moda SC", ui-serif, Georgia, "Times New Roman", serif;
+  --font-name: "Bodoni Moda SC", ui-serif, Georgia, "Times New Roman", serif;
   --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-heading: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Bodoni Moda SC", ui-serif, Georgia, "Times New Roman", serif;
 
   --text-display-xl: 3.5rem;
   --text-display-xl--line-height: 1;
@@ -113,9 +114,22 @@
 
 @utility stage-backdrop-static {
   background:
-    radial-gradient(ellipse 55% 40% at 20% 0%, rgb(198 165 106 / 0.16), transparent 70%),
-    radial-gradient(ellipse 50% 35% at 80% 10%, rgb(232 215 176 / 0.1), transparent 72%),
-    radial-gradient(ellipse 60% 30% at 50% 100%, rgb(61 74 64 / 0.18), transparent 70%), #0a120e;
+    radial-gradient(
+      ellipse 55% 40% at 20% 0%,
+      rgb(198 165 106 / 0.16),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 50% 35% at 80% 10%,
+      rgb(232 215 176 / 0.1),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 60% 30% at 50% 100%,
+      rgb(61 74 64 / 0.18),
+      transparent 70%
+    ),
+    #0a120e;
 }
 
 @utility stage-panel {
