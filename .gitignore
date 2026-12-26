@@ -1,0 +1,23 @@
+# Dependencies & build
+node_modules
+dist
+dist-ssr
+*.local
+
+# Fallow cache
+.fallow/
+
+# Logs
+logs
+*.log
+
+# Editor
+.DS_Store
+
+# generated source copy of the logo photo
+imgs
+
+# Local source photos that are not part of the published site
+/*.jpeg
+/*.jpg
+/*.png
