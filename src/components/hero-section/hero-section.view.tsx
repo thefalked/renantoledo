@@ -60,9 +60,7 @@ const heroSection = tv({
       "bg-surface/70 font-body text-body-sm font-medium tracking-wide text-text-bright",
       "transition-colors hover:border-accent hover:text-accent",
     ],
-    hint: [
-      "mt-14 flex items-center gap-3 font-body text-body-sm tracking-widest text-text-muted",
-    ],
+    hint: ["mt-14 flex items-center gap-3 font-body text-body-sm tracking-widest text-text-muted"],
     hintLine: "h-px w-14 bg-linear-to-r from-accent to-accent-secondary",
   },
 });
@@ -80,11 +78,7 @@ export function HeroSectionView({
   const styles = heroSection();
 
   return (
-    <section
-      ref={sectionRef}
-      className={styles.root()}
-      aria-label={content.ariaLabel}
-    >
+    <section ref={sectionRef} className={styles.root()} aria-label={content.ariaLabel}>
       <div className={styles.media()} aria-hidden="true">
         <img
           src={content.imageSrc}
@@ -121,10 +115,7 @@ export function HeroSectionView({
             >
               {content.ctaPrimaryLabel}
             </a>
-            <a
-              href={content.ctaSecondaryHref}
-              className={styles.ctaSecondary()}
-            >
+            <a href={content.ctaSecondaryHref} className={styles.ctaSecondary()}>
               {content.ctaSecondaryLabel}
             </a>
           </div>
