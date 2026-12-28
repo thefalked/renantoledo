@@ -8,7 +8,7 @@ const siteHeader = tv({
   slots: {
     root: [
       "fixed inset-x-0 top-0 z-50 flex items-center justify-between gap-4",
-      "px-5 py-4 transition-[background-color,backdrop-filter,border-color] duration-300 lg:px-10",
+      "px-5 py-4 lg:px-10",
       "border-b border-transparent",
     ],
     rootScrolled: "border-border/40 bg-surface/92",
@@ -17,13 +17,13 @@ const siteHeader = tv({
     nav: "hidden items-center gap-6 xl:gap-8 lg:flex",
     link: [
       "font-display text-body-sm font-medium tracking-widest",
-      "text-text-muted transition-colors hover:text-accent",
+      "text-text-muted hover:text-accent",
     ],
     actions: "flex items-center gap-3",
     whatsapp: [
       "hidden items-center justify-center rounded-stage-sm bg-accent px-4 py-2",
       "font-body text-body-sm font-semibold tracking-wide text-surface",
-      "transition-colors hover:bg-accent-muted lg:inline-flex",
+      "hover:bg-accent-muted lg:inline-flex",
     ],
     menuBtn: "font-body text-body-sm text-accent lg:hidden",
   },

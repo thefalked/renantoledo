@@ -16,7 +16,7 @@ function RootComponent() {
       <StageCanvas />
       <GrainOverlay />
       <SiteHeader />
-      <main>
+      <main className="relative z-10">
         <Outlet />
       </main>
       <SiteFooter />

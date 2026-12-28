@@ -16,7 +16,7 @@ export type StageQuality = {
 const BY_TIER: Record<PerfTier, Omit<StageQuality, "tier" | "isMobile"> & { ribbonCount: number }> =
   {
     high: {
-      dprMax: 1.5,
+      dprMax: 1.25,
       particleCount: 280,
       pointerParallax: true,
       ribbonCount: 4,
@@ -26,7 +26,7 @@ const BY_TIER: Record<PerfTier, Omit<StageQuality, "tier" | "isMobile"> & { ribb
       glowOrbs: 3,
     },
     mid: {
-      dprMax: 1.5,
+      dprMax: 1.25,
       particleCount: 260,
       pointerParallax: true,
       ribbonCount: 4,
@@ -56,7 +56,7 @@ export function getStageQuality(): StageQuality {
     tier: profile.tier,
     isMobile,
     ...base,
-    dprMax: isMobile ? Math.min(base.dprMax, 1.5) : base.dprMax,
+    dprMax: isMobile ? Math.min(base.dprMax, 1.25) : base.dprMax,
     pointerParallax: base.pointerParallax && !isMobile,
     particleCount: isMobile ? Math.round(base.particleCount * 0.7) : base.particleCount,
   };

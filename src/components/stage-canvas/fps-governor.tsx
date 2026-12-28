@@ -2,15 +2,14 @@ import { useEffect, useRef } from "react";
 import { useThree, useFrame } from "@react-three/fiber";
 
 type FpsGovernorProps = {
-  active: boolean;
   dprMax: number;
 };
 
 /**
  * Soft DPR governor. Avoids thrashing on the first seconds of scroll.
- * Pauses rendering when the tab is hidden.
+ * Pauses rendering only when the tab is hidden.
  */
-export function FpsGovernor({ active, dprMax }: FpsGovernorProps) {
+export function FpsGovernor({ dprMax }: FpsGovernorProps) {
   const setDpr = useThree((state) => state.setDpr);
   const set = useThree((state) => state.set);
   const regress = useThree((state) => state.performance.regress);
@@ -21,18 +20,22 @@ export function FpsGovernor({ active, dprMax }: FpsGovernorProps) {
   const bootFrames = useRef(0);
 
   useEffect(() => {
-    // Start conservative, then climb to the tier cap after warmup.
-    setDpr(Math.min(1.25, dprMax));
+    setDpr(dprMax);
     const syncLoop = () => {
-      set({ frameloop: active && !document.hidden ? "always" : "never" });
+      set({ frameloop: document.hidden ? "never" : "always" });
     };
     syncLoop();
     document.addEventListener("visibilitychange", syncLoop);
     return () => document.removeEventListener("visibilitychange", syncLoop);
-  }, [active, dprMax, set, setDpr]);
+  }, [dprMax, set, setDpr]);
 
   useFrame((_, delta) => {
     if (document.hidden) {
+      return;
+    }
+
+    if (delta > 0.1) {
+      samples.current.length = 0;
       return;
     }
 
@@ -43,7 +46,6 @@ export function FpsGovernor({ active, dprMax }: FpsGovernorProps) {
       }
       warmedUp.current = true;
       level.current = 1;
-      setDpr(dprMax);
       coolDown.current = 3;
       return;
     }

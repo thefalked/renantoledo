@@ -5,31 +5,18 @@ import type { useHeroSection } from "./use-hero-section";
 
 const heroSection = tv({
   slots: {
-    root: "relative flex min-h-dvh flex-col justify-end overflow-hidden",
-    media: "absolute inset-0 bg-surface",
+    root: "relative z-20 isolate flex min-h-dvh flex-col justify-end overflow-hidden bg-surface contain-paint",
+    media: "absolute inset-0 bg-surface translate-z-0",
     image: [
       "absolute inset-0 h-full w-full object-cover object-[center_4%]",
       "lg:inset-y-0 lg:left-auto lg:right-0 lg:w-[54%] lg:object-[center_10%]",
     ],
-    wash: [
-      "absolute inset-0",
-      "bg-[radial-gradient(ellipse_70%_55%_at_78%_18%,rgb(198_165_106/0.16),transparent_60%)]",
-      "pointer-events-none",
-    ],
-    scrim: [
-      "absolute inset-0",
-      "bg-linear-to-t from-surface via-surface/45 to-transparent",
-      "pointer-events-none",
-    ],
-    sideScrim: [
-      "absolute inset-0",
-      "bg-linear-to-r from-surface via-surface/55 to-transparent",
-      "pointer-events-none lg:via-surface/20",
-    ],
-    topScrim: [
-      "absolute inset-x-0 top-0 h-36",
-      "bg-linear-to-b from-surface/85 to-transparent",
-      "pointer-events-none",
+    shade: [
+      "pointer-events-none absolute inset-0 bg-no-repeat",
+      "bg-[linear-gradient(to_bottom,rgb(13_22_18/0.85),transparent),linear-gradient(to_right,#0d1612,rgb(13_22_18/0.55),transparent),linear-gradient(to_top,#0d1612,rgb(13_22_18/0.45),transparent),radial-gradient(ellipse_70%_55%_at_78%_18%,rgb(198_165_106/0.16),transparent_60%)]",
+      "bg-[length:100%_9rem,100%_100%,100%_100%,100%_100%]",
+      "bg-[position:top_left,0_0,0_0,0_0]",
+      "lg:bg-[linear-gradient(to_bottom,rgb(13_22_18/0.85),transparent),linear-gradient(to_right,#0d1612,rgb(13_22_18/0.2),transparent),linear-gradient(to_top,#0d1612,rgb(13_22_18/0.45),transparent),radial-gradient(ellipse_70%_55%_at_78%_18%,rgb(198_165_106/0.16),transparent_60%)]",
     ],
     photoFade: [
       "pointer-events-none absolute inset-y-0 left-[40%] hidden w-80",
@@ -52,13 +39,13 @@ const heroSection = tv({
     ctaPrimary: [
       "inline-flex items-center justify-center rounded-stage-sm px-8 py-3.5",
       "bg-accent font-body text-body-sm font-semibold tracking-wide",
-      "text-surface shadow-stage-card transition-all duration-200",
-      "hover:bg-accent-muted hover:shadow-[0_0_32px_rgb(198_165_106/0.35)]",
+      "text-surface shadow-stage-card",
+      "hover:bg-accent-muted",
     ],
     ctaSecondary: [
       "inline-flex items-center justify-center rounded-stage-sm border border-border/70 px-8 py-3.5",
       "bg-surface/70 font-body text-body-sm font-medium tracking-wide text-text-bright",
-      "transition-colors hover:border-accent hover:text-accent",
+      "hover:border-accent hover:text-accent",
     ],
     hint: ["mt-14 flex items-center gap-3 font-body text-body-sm tracking-widest text-text-muted"],
     hintLine: "h-px w-14 bg-linear-to-r from-accent to-accent-secondary",
@@ -88,11 +75,8 @@ export function HeroSectionView({
           height={content.imageHeight}
           fetchPriority="high"
         />
-        <div className={styles.wash()} />
-        <div className={styles.scrim()} />
-        <div className={styles.sideScrim()} />
+        <div className={styles.shade()} />
         <div className={styles.photoFade()} />
-        <div className={styles.topScrim()} />
       </div>
       <div className={styles.content()}>
         <div className={styles.copy()}>

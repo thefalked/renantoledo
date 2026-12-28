@@ -23,5 +23,9 @@
       "pattern": "renantoledoadv.com",
       "custom_domain": true,
     },
+    {
+      "pattern": "www.renantoledoadv.com",
+      "custom_domain": true,
+    },
   ],
 }

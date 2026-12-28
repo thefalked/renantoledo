@@ -13,7 +13,6 @@ const aboutSection = tv({
     photoMain: ["col-span-2 overflow-hidden rounded-stage", "aspect-4/3"],
     photo: ["overflow-hidden rounded-stage-sm aspect-4/5"],
     img: "h-full w-full object-cover object-center",
-    imgParallax: "h-full w-full scale-105 object-cover object-center",
   },
 });
 
@@ -21,7 +20,6 @@ export type AboutSectionViewProps = ReturnType<typeof useAboutSection>;
 
 export function AboutSectionView({
   sectionRef,
-  parallaxRef,
   bio,
   headingLines,
   srHeading,
@@ -47,10 +45,9 @@ export function AboutSectionView({
           {mainPhoto ? (
             <div data-reveal className={styles.photoMain()}>
               <img
-                ref={parallaxRef}
                 src={mainPhoto.src}
                 alt={mainPhoto.alt}
-                className={styles.imgParallax()}
+                className={styles.img()}
                 loading="lazy"
               />
             </div>

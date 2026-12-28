@@ -82,7 +82,7 @@ scripts/        Brand asset generation
 
 ## Deploy
 
-The site is a static Worker on Cloudflare. `cloudflare.config.ts` serves `dist/` and attaches `renantoledoadv.com`.
+The site is a static Worker on Cloudflare. `cloudflare.config.ts` serves `dist/` and attaches `renantoledoadv.com` and `www.renantoledoadv.com`.
 
 Build and deploy from a machine that is logged in with `cf auth login`:
 

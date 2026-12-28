@@ -4,7 +4,7 @@ import { contact, contactWhatsAppHref, site } from "../../data/portfolio";
 
 const siteFooter = tv({
   slots: {
-    root: "border-t border-border/50 bg-surface/50 px-5 py-12 backdrop-blur-xl lg:px-10",
+    root: "relative z-10 border-t border-border/50 bg-surface/50 px-5 py-12 backdrop-blur-xl lg:px-10",
     inner:
       "mx-auto flex max-w-content flex-col gap-6 lg:flex-row lg:items-center lg:justify-between",
     brand: "flex items-center gap-4",

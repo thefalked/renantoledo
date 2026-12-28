@@ -17,13 +17,13 @@ const contactSection = tv({
     primary: [
       "inline-flex items-center justify-center rounded-stage-sm px-8 py-4",
       "font-body text-body font-semibold tracking-wide",
-      "bg-accent text-surface shadow-stage-card transition-all",
-      "hover:bg-accent-muted hover:shadow-[0_0_32px_rgb(198_165_106/0.35)]",
+      "bg-accent text-surface shadow-stage-card",
+      "hover:bg-accent-muted",
     ],
     secondary: [
       "inline-flex items-center justify-center rounded-stage-sm",
       "px-8 py-4 font-body text-body-sm font-medium tracking-wide",
-      "text-text-bright ring-1 ring-border/50 transition-colors",
+      "text-text-bright ring-1 ring-border/50",
       "hover:ring-accent hover:text-accent",
     ],
   },

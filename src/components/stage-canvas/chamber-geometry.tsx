@@ -1,32 +1,38 @@
 import { useMemo } from "react";
 import * as THREE from "three";
 
+import { ChamberFloor } from "./chamber-floor";
+import { createChamberMaterials } from "./chamber-materials";
+import { COLUMN_RADIUS, createColumnGeometry } from "./column-geometry";
+import {
+  createArchGeometry,
+  createArchNicheGeometry,
+  createCeilingGeometry,
+  createEntablatureGeometry,
+  createWallPanelGeometry,
+} from "./hall-geometry";
+import { JusticeScales } from "./justice-scales";
+import { LegalDocuments } from "./legal-documents";
+
+const FLOOR_Y = -2.35;
+const CEILING_Y = 4.55;
+const COLUMN_HEIGHT = 5.65;
+const COLONNADE_Z = -5.9;
+const WALL_Z = -9.6;
+const SCALES_Z = -4.6;
+
 type ColumnConfig = {
-  position: [number, number, number];
-  height: number;
+  x: number;
   radius: number;
 };
 
 const COLUMNS: ColumnConfig[] = [
-  { position: [-4.2, 0.2, -6], height: 7.2, radius: 0.28 },
-  { position: [-2.4, 0.1, -5.2], height: 6.6, radius: 0.24 },
-  { position: [2.6, 0.15, -5.4], height: 6.8, radius: 0.25 },
-  { position: [4.4, 0.25, -6.2], height: 7.4, radius: 0.3 },
-  { position: [-3.4, -0.1, -8.4], height: 8, radius: 0.22 },
-  { position: [3.6, -0.05, -8.6], height: 8.2, radius: 0.22 },
-];
-
-type PaperConfig = {
-  position: [number, number, number];
-  rotation: [number, number, number];
-  size: [number, number];
-  opacity: number;
-};
-
-const PAPERS: PaperConfig[] = [
-  { position: [-1.6, 0.8, -3.2], rotation: [0.2, 0.4, -0.08], size: [1.6, 2.1], opacity: 0.16 },
-  { position: [1.8, 0.4, -2.6], rotation: [-0.15, -0.35, 0.1], size: [1.4, 1.9], opacity: 0.14 },
-  { position: [0.2, 1.6, -4.4], rotation: [0.35, 0.1, 0.04], size: [1.8, 2.3], opacity: 0.1 },
+  { x: -2.75, radius: 0.27 },
+  { x: 2.75, radius: 0.27 },
+  { x: -4.6, radius: 0.29 },
+  { x: 4.6, radius: 0.29 },
+  { x: -6.45, radius: 0.29 },
+  { x: 6.45, radius: 0.29 },
 ];
 
 export type ChamberGeometryProps = {
@@ -36,36 +42,72 @@ export type ChamberGeometryProps = {
 
 export function ChamberGeometry({ columnCount, paperCount }: ChamberGeometryProps) {
   const columns = useMemo(() => COLUMNS.slice(0, columnCount), [columnCount]);
-  const papers = useMemo(() => PAPERS.slice(0, paperCount), [paperCount]);
+  const materials = useMemo(() => createChamberMaterials(), []);
+  const geometry = useMemo(
+    () => ({
+      column: createColumnGeometry(COLUMN_HEIGHT),
+      entablature: createEntablatureGeometry(14.6, FLOOR_Y + COLUMN_HEIGHT),
+      ceiling: createCeilingGeometry(CEILING_Y),
+      panels: createWallPanelGeometry(FLOOR_Y),
+      arch: createArchGeometry(FLOOR_Y),
+      niche: createArchNicheGeometry(FLOOR_Y),
+    }),
+    [],
+  );
 
   return (
     <>
-      {columns.map((column) => (
-        <mesh key={column.position.join(",")} position={column.position} frustumCulled>
-          <cylinderGeometry args={[column.radius, column.radius * 1.08, column.height, 16]} />
-          <meshStandardMaterial
-            color="#1b2a22"
-            roughness={0.72}
-            metalness={0.18}
-            emissive="#c6a56a"
-            emissiveIntensity={0.04}
-          />
-        </mesh>
-      ))}
-      {papers.map((paper) => (
+      <ChamberFloor position={[0, FLOOR_Y, -3]} dais={[0, SCALES_Z]} />
+
+      <mesh geometry={geometry.ceiling} material={materials.wall} />
+
+      <mesh position={[0, (FLOOR_Y + CEILING_Y) / 2, WALL_Z - 0.1]} material={materials.wall}>
+        <boxGeometry args={[22, CEILING_Y - FLOOR_Y, 0.2]} />
+      </mesh>
+      <group position={[0, 0, WALL_Z]}>
+        <mesh geometry={geometry.panels} material={materials.relief} />
+        <mesh geometry={geometry.niche} material={materials.niche} position={[0, 0, 0.02]} />
+        <mesh geometry={geometry.arch.stone} material={materials.relief} />
+        <mesh geometry={geometry.arch.inlay} material={materials.gilt} />
+      </group>
+
+      <group position={[0, 0, COLONNADE_Z]}>
+        <mesh geometry={geometry.entablature.stone} material={materials.stone} />
+        <mesh geometry={geometry.entablature.relief} material={materials.relief} />
+        {columns.map((column) => {
+          const spread = column.radius / COLUMN_RADIUS;
+          return (
+            <group key={column.x} position={[column.x, FLOOR_Y, 0]} scale={[spread, 1, spread]}>
+              <mesh geometry={geometry.column.shaft} material={materials.shaft} />
+              <mesh geometry={geometry.column.trim} material={materials.gilt} />
+            </group>
+          );
+        })}
+      </group>
+
+      <JusticeScales
+        position={[0, FLOOR_Y, SCALES_Z]}
+        brass={materials.brass}
+        marble={materials.shaft}
+      />
+
+      <LegalDocuments count={paperCount} />
+
+      {[-1.8, 1.6].map((x, index) => (
         <mesh
-          key={paper.position.join(",")}
-          position={paper.position}
-          rotation={paper.rotation}
+          key={`shaft-${x}`}
+          position={[x, 1.6, -4.2 - index * 0.6]}
+          rotation={[0.18, 0, index === 0 ? 0.16 : -0.12]}
           frustumCulled
         >
-          <planeGeometry args={paper.size} />
+          <coneGeometry args={[0.62, 7.4, 16, 1, true]} />
           <meshBasicMaterial
             color="#e8d7b0"
             transparent
-            opacity={paper.opacity}
-            side={THREE.DoubleSide}
+            opacity={0.016}
             depthWrite={false}
+            blending={THREE.AdditiveBlending}
+            side={THREE.DoubleSide}
             toneMapped={false}
           />
         </mesh>

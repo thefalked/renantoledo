@@ -40,7 +40,7 @@ const RIBBONS: RibbonConfig[] = [
     rotation: [0.35, 0.2, -0.15],
     phase: 0.2,
     amp: 1.35,
-    opacity: 0.28,
+    opacity: 0.4,
   },
   {
     color: "#e8d7b0",
@@ -48,7 +48,7 @@ const RIBBONS: RibbonConfig[] = [
     rotation: [0.55, -0.25, 0.1],
     phase: 1.7,
     amp: 1.6,
-    opacity: 0.18,
+    opacity: 0.28,
     width: 20,
     height: 2.8,
   },
@@ -58,7 +58,7 @@ const RIBBONS: RibbonConfig[] = [
     rotation: [0.25, 0.35, 0.2],
     phase: 3.1,
     amp: 1.1,
-    opacity: 0.16,
+    opacity: 0.26,
     width: 16,
     height: 2,
   },
@@ -68,7 +68,7 @@ const RIBBONS: RibbonConfig[] = [
     rotation: [0.7, 0.05, -0.05],
     phase: 4.4,
     amp: 1.8,
-    opacity: 0.1,
+    opacity: 0.18,
     width: 22,
     height: 3.2,
   },
@@ -78,7 +78,7 @@ const RIBBONS: RibbonConfig[] = [
     rotation: [0.4, -0.4, 0.25],
     phase: 5.6,
     amp: 0.9,
-    opacity: 0.14,
+    opacity: 0.22,
     width: 14,
     height: 1.6,
   },
@@ -92,9 +92,9 @@ type OrbConfig = {
 };
 
 const ORBS: OrbConfig[] = [
-  { position: [-3.5, 2.2, -6], color: "#c6a56a", radius: 0.55, opacity: 0.14 },
-  { position: [3.2, 1.4, -5.5], color: "#e8d7b0", radius: 0.4, opacity: 0.12 },
-  { position: [0.5, 3.1, -7], color: "#d4bc8a", radius: 0.7, opacity: 0.08 },
+  { position: [-3.5, 2.2, -6], color: "#c6a56a", radius: 0.55, opacity: 0.22 },
+  { position: [3.2, 1.4, -5.5], color: "#e8d7b0", radius: 0.4, opacity: 0.18 },
+  { position: [0.5, 3.1, -7], color: "#d4bc8a", radius: 0.7, opacity: 0.14 },
 ];
 
 function sampleKeyframes(progress: number, outPos: THREE.Vector3, outTarget: THREE.Vector3): void {
@@ -189,10 +189,12 @@ export function StageScene({ quality }: StageSceneProps) {
 
   return (
     <>
-      <fog attach="fog" args={["#0a120e", 12, 28]} />
+      <fog attach="fog" args={["#0a120e", 16, 38]} />
       <color attach="background" args={["#0a120e"]} />
-      <ambientLight intensity={0.22} />
-      <directionalLight position={[4, 6, 3]} intensity={0.45} color="#e8d7b0" />
+      <ambientLight intensity={0.38} />
+      <directionalLight position={[4, 6, 3]} intensity={0.85} color="#e8d7b0" />
+      <directionalLight position={[-5, 2, -2]} intensity={0.35} color="#8f9a78" />
+      <pointLight position={[0, 3.4, -2]} intensity={1.4} color="#c6a56a" distance={16} />
 
       <ChamberGeometry
         columnCount={quality.tier === "low" ? 4 : 6}

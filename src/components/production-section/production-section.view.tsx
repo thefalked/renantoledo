@@ -37,7 +37,7 @@ const productionSection = tv({
     articleSummary: "mt-4 max-w-2xl text-body text-text",
     articleLink: [
       "mt-5 inline-flex font-body text-body-sm font-medium tracking-wide text-accent",
-      "transition-colors hover:text-accent-muted",
+      "hover:text-accent-muted",
     ],
     playerWrap: [
       "relative overflow-hidden rounded-stage aspect-video",
@@ -53,16 +53,15 @@ const productionSection = tv({
     playBtn: [
       "relative z-10 inline-flex items-center justify-center rounded-stage-sm px-8 py-4",
       "bg-accent font-body text-body-sm font-semibold tracking-wide text-surface",
-      "shadow-stage-card transition-all group-hover:bg-accent-muted",
+      "shadow-stage-card group-hover:bg-accent-muted",
     ],
     thumbs: "mt-6 grid grid-cols-2 gap-3",
     thumb: [
       "group relative overflow-hidden rounded-stage-sm text-left ring-1 ring-border/50",
-      "transition-[box-shadow,opacity] hover:ring-accent/60",
+      "hover:ring-accent/60",
     ],
     thumbActive: "ring-accent/80 shadow-[0_0_0_1px_rgb(198_165_106/0.35)]",
-    thumbImg:
-      "aspect-video w-full object-cover opacity-75 transition-opacity group-hover:opacity-100",
+    thumbImg: "aspect-video w-full object-cover opacity-75 group-hover:opacity-100",
     thumbCaption: "px-3 py-2 text-body-sm text-text",
   },
 });

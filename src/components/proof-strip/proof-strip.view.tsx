@@ -13,7 +13,7 @@ const proofStrip = tv({
     ],
     link: [
       "font-body text-body-sm font-medium tracking-widest text-accent",
-      "transition-colors hover:text-accent-muted",
+      "hover:text-accent-muted",
     ],
   },
 });

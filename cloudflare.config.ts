@@ -19,6 +19,6 @@ export default defineConfig({
     assets: {
       notFoundHandling: "single-page-application",
     },
-    domains: ["renantoledoadv.com"],
+    domains: ["renantoledoadv.com", "www.renantoledoadv.com"],
   },
 });

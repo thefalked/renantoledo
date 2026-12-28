@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-import { shouldMountStageCanvas } from "../components/stage-canvas/stage-canvas.logic";
+import { retainHeroCoverWatch } from "../lib/hero-cover";
 import { createLenis, prefersReducedMotion, type LenisInstance } from "../lib/lenis";
 import { initPerfProfile } from "../lib/performance";
 import { gsap, ScrollTrigger } from "../lib/motion";
@@ -20,9 +20,12 @@ export function ScrollProvider({ children }: ScrollProviderProps) {
 
   useEffect(() => {
     initPerfProfile();
+    const releaseHeroCover = retainHeroCoverWatch();
 
     if (prefersReducedMotion()) {
-      return;
+      return () => {
+        releaseHeroCover();
+      };
     }
 
     ScrollTrigger.config({
@@ -32,23 +35,9 @@ export function ScrollProvider({ children }: ScrollProviderProps) {
     const instance = createLenis();
     setLenis(instance);
 
-    const syncHeroWheel = () => {
-      const hero = document.querySelector("main section");
-      const heroBottom = hero ? hero.getBoundingClientRect().bottom : null;
-      instance.options.smoothWheel = shouldMountStageCanvas(
-        heroBottom,
-        window.location.hash.length > 1,
-      );
-    };
-
     instance.on("scroll", () => {
       ScrollTrigger.update();
-      syncHeroWheel();
     });
-    window.addEventListener("resize", syncHeroWheel);
-    window.addEventListener("hashchange", syncHeroWheel);
-    syncHeroWheel();
-    requestAnimationFrame(syncHeroWheel);
 
     const tick = (time: number) => {
       instance.raf(time * 1000);
@@ -70,12 +59,11 @@ export function ScrollProvider({ children }: ScrollProviderProps) {
 
     return () => {
       window.removeEventListener("load", refresh);
-      window.removeEventListener("resize", syncHeroWheel);
-      window.removeEventListener("hashchange", syncHeroWheel);
       ScrollTrigger.removeEventListener("refresh", onRefresh);
       gsap.ticker.remove(tick);
       instance.destroy();
       setLenis(null);
+      releaseHeroCover();
     };
   }, []);
 

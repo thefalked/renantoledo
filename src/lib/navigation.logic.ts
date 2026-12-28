@@ -37,8 +37,8 @@ export function scrollToHashTarget(
 
 export function scrollToTop(options: { lenis: LenisInstance | null }): void {
   if (options.lenis) {
-    options.lenis.scrollTo(0);
+    options.lenis.scrollTo(0, { immediate: true });
     return;
   }
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({ top: 0, behavior: "auto" });
 }

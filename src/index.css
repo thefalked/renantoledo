@@ -79,7 +79,7 @@
   }
 
   a {
-    @apply text-accent-muted no-underline transition-colors duration-200;
+    @apply text-accent-muted no-underline;
   }
 
   a:hover {
@@ -128,7 +128,7 @@
 @utility section-wash {
   background:
     linear-gradient(180deg, rgb(198 165 106 / 0.05), transparent 42%),
-    linear-gradient(0deg, rgb(13 22 18 / 0.55), transparent 55%);
+    linear-gradient(0deg, rgb(13 22 18 / 0.28), transparent 55%);
 }
 
 @utility ribbon-rule {
@@ -199,6 +199,18 @@
   .shimmer:hover::after {
     animation: none;
   }
+}
+
+html.hero-covering [data-grain-overlay] {
+  visibility: hidden;
+}
+
+html.hero-covering main > section:first-child,
+html.hero-covering main > section:first-child *,
+html.hero-covering header,
+html.hero-covering header * {
+  transition: none !important;
+  animation: none !important;
 }
 
 html[data-perf="low"] .backdrop-blur-xl,

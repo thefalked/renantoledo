@@ -24,7 +24,7 @@ const particleVertex = /* glsl */ `
 
     float wrapFade = smoothstep(0.0, 1.2, cycle) * (1.0 - smoothstep(10.0, 12.0, cycle));
     float depthFade = smoothstep(0.0, 2.0, -mvPosition.z);
-    vAlpha = wrapFade * depthFade * 0.28;
+    vAlpha = wrapFade * depthFade * 0.48;
   }
 `;
 

@@ -65,38 +65,3 @@ export function useReveal<T extends HTMLElement>(options: RevealOptions = {}): R
 
   return ref;
 }
-
-export function useParallax<T extends HTMLElement>(speed = 0.12): RefObject<T | null> {
-  const ref = useRef<T>(null);
-  const profile = getPerfProfile();
-  const scaledSpeed = profile.tier === "low" ? speed * 0.5 : speed;
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || !isMotionEnabled()) {
-      return;
-    }
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        el,
-        { yPercent: -scaledSpeed * 40 },
-        {
-          yPercent: scaledSpeed * 40,
-          ease: "none",
-          scrollTrigger: {
-            trigger: el.parentElement ?? el,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 0.45,
-            invalidateOnRefresh: true,
-          },
-        },
-      );
-    }, el);
-
-    return () => ctx.revert();
-  }, [scaledSpeed]);
-
-  return ref;
-}
