@@ -25,12 +25,19 @@ export function StageCanvas() {
   }, []);
 
   if (!enabled) {
-    return <div className="stage-backdrop-static fixed inset-0 -z-10" aria-hidden="true" />;
+    return (
+      <div className="stage-backdrop-static fixed inset-x-0 top-0 -z-10 h-lvh" aria-hidden="true" />
+    );
   }
 
   return (
     <Suspense
-      fallback={<div className="stage-backdrop-static fixed inset-0 -z-10" aria-hidden="true" />}
+      fallback={
+        <div
+          className="stage-backdrop-static fixed inset-x-0 top-0 -z-10 h-lvh"
+          aria-hidden="true"
+        />
+      }
     >
       <StageCanvasView />
     </Suspense>

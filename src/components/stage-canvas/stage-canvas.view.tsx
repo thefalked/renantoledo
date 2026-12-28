@@ -9,7 +9,10 @@ export function StageCanvasView() {
   const quality = useMemo(() => getStageQuality(), []);
 
   return (
-    <div className="pointer-events-none fixed inset-0 -z-10 contain-strict" aria-hidden="true">
+    <div
+      className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-lvh contain-strict"
+      aria-hidden="true"
+    >
       <Canvas
         dpr={[1, quality.dprMax]}
         camera={{ fov: 42, near: 0.1, far: 60, position: [0, 0.8, 10] }}

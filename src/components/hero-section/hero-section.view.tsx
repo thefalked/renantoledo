@@ -5,7 +5,7 @@ import type { useHeroSection } from "./use-hero-section";
 
 const heroSection = tv({
   slots: {
-    root: "relative z-20 isolate flex min-h-dvh flex-col justify-end overflow-hidden bg-surface contain-paint",
+    root: "relative z-20 isolate flex min-h-svh flex-col justify-end overflow-hidden bg-surface contain-paint",
     media: "absolute inset-0 bg-surface translate-z-0",
     image: [
       "absolute inset-0 h-full w-full object-cover object-[center_4%]",
